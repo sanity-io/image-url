@@ -240,6 +240,14 @@ describe('builder', () => {
     })
   })
 
+  test('resets a previous DPR without changing the original builder', () => {
+    const image = urlFor.image(noHotspotImage()).width(200)
+    const retina = image.dpr(2)
+
+    expect(retina.dpr(1).url()).toBe(image.url())
+    expect(new URL(retina.url()).searchParams.get('dpr')).toBe('2')
+  })
+
   test('should throw on invalid fit mode', () => {
     // @ts-ignore: Because we're throwing on invalids
     expect(() => urlFor.image(croppedImage()).fit('moo')).toThrowError(/Invalid fit mode "moo"/)
