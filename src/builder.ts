@@ -205,8 +205,12 @@ export class ImageUrlBuilderImpl implements ImageUrlBuilder {
 
   // Set DPR scaling factor
   dpr(dpr: number) {
-    // A DPR of 1 is the default - so only include it if we have a different value
-    return this.withOptions(dpr && dpr !== 1 ? {dpr} : {})
+    if (!dpr) {
+      return this.withOptions({})
+    }
+
+    // Reset an inherited DPR when switching back to the default.
+    return this.withOptions({dpr: dpr === 1 ? undefined : dpr})
   }
 
   // Specify the width of the image in pixels
